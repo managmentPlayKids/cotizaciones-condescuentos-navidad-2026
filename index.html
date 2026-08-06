@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotizaciones Navideñas · Play Kids Shantale</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root{
+    --cream: #FBF3E7;
+    --cream-2: #F5E9D6;
+    --pine: #4C7A63;
+    --pine-dark: #2F4A3D;
+    --pine-soft: #9CC4AC;
+    --berry: #E37B75;
+    --berry-soft: #F3B7B1;
+    --gold: #E0A83E;
+    --gold-soft: #F1D28C;
+    --paper: #FFFDF9;
+    --shadow: rgba(47, 74, 61, 0.16);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    font-family: 'Nunito', sans-serif;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(227,123,117,0.10), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(76,122,99,0.12), transparent 45%),
+      var(--cream);
+    color: var(--pine-dark);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Snow ---------- */
+  .snow{
+    position: fixed; inset:0; pointer-events:none; z-index: 0; overflow:hidden;
+  }
+  .flake{
+    position:absolute; top:-5%;
+    color: rgba(76,122,99,0.35);
+    font-size: 14px;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) translateX(10px); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flake{ animation: none; display:none; }
+  }
+
+  .wrap{ position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    text-align:center;
+    padding: 22px 10px 34px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--paper);
+    border: 1.5px solid var(--pine-soft);
+    color: var(--pine);
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size: 13px;
+    letter-spacing: .04em;
+    padding: 6px 16px;
+    border-radius: 999px;
+    box-shadow: 0 2px 0 var(--shadow);
+  }
+  h1{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size: clamp(30px, 6vw, 48px);
+    line-height: 1.08;
+    margin: 16px 0 8px;
+    color: var(--pine-dark);
+  }
+  h1 span{ color: var(--berry); }
+  .sub{
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+    color: #5b6f65;
+  }
+  .promo-banner{
+    margin: 22px auto 0;
+    max-width: 520px;
+    background: linear-gradient(135deg, var(--berry) 0%, #d9645d 100%);
+    color: #fff;
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    border-radius: 16px;
+    padding: 12px 18px;
+    box-shadow: 0 8px 20px rgba(227,123,117,0.35);
+    font-size: 15px;
+  }
+  .promo-banner b{ font-size: 20px; }
+  .promo-banner.inactive{
+    background: linear-gradient(135deg, #9CA9A2 0%, #7c8b83 100%);
+    box-shadow: 0 8px 20px rgba(76,90,84,0.25);
+  }
+
+  .promo-tiers{
+    margin: 14px auto 0;
+    max-width: 640px;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  .promo-tier-chip{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size: 12.5px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1.5px solid var(--pine-soft);
+    color: var(--pine);
+  }
+  .promo-tier-chip.current{
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #fff;
+  }
+
+  /* ---------- Builder card ---------- */
+  .builder{
+    margin-top: 40px;
+    background: var(--paper);
+    border-radius: 26px;
+    padding: 28px;
+    box-shadow: 0 14px 40px var(--shadow);
+    border: 1px solid rgba(76,122,99,0.10);
+  }
+  .step-label{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    color: var(--pine);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .step-label .num{
+    width:22px; height:22px; border-radius:50%;
+    background: var(--pine); color:#fff;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size: 12px;
+  }
+
+  select#guestSelect{
+    width: 100%;
+    font-family:'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--pine-dark);
+    background: var(--cream-2);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 14px 16px;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--pine) 50%), linear-gradient(135deg, var(--pine) 50%, transparent 50%);
+    background-position: calc(100% - 22px) calc(1.1em), calc(100% - 16px) calc(1.1em);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    transition: border-color .15s;
+  }
+  select#guestSelect:focus{ outline: none; border-color: var(--pine); }
+
+  .combo-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .combo-card{
+    background: var(--cream-2);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 16px 14px;
+    text-align:center;
+    cursor:pointer;
+    transition: transform .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .combo-card:hover{ transform: translateY(-2px); }
+  .combo-card .emoji{ font-size: 30px; display:block; margin-bottom: 6px; }
+  .combo-card .name{ font-family:'Fredoka', sans-serif; font-weight:600; font-size: 13.5px; line-height:1.25; color: var(--pine-dark); }
+  .combo-card .price{ font-size: 12px; color:#7a8f84; margin-top:4px; }
+  .combo-card.active{
+    border-color: var(--berry);
+    background: #FDEDEC;
+  }
+  .combo-card:focus-visible{ outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* ---------- Quote card ---------- */
+  .quote{
+    margin-top: 30px;
+    background: linear-gradient(180deg, var(--pine-dark) 0%, #24382e 100%);
+    color: var(--cream);
+    border-radius: 26px;
+    padding: 30px 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(47,74,61,0.35);
+  }
+  .quote::before{
+    content:"";
+    position:absolute; top:-40px; right:-40px;
+    width:160px; height:160px; border-radius:50%;
+    background: radial-gradient(circle, rgba(224,168,62,0.35), transparent 70%);
+  }
+  .quote-head{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+    position:relative; z-index:1;
+    flex-wrap: wrap;
+  }
+  .quote-head h2{
+    font-family:'Fredoka', sans-serif;
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+  .quote-head p{ margin:0; font-size: 13px; color: var(--pine-soft); }
+  .badge-discount{
+    background: var(--gold);
+    color: var(--pine-dark);
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-discount.inactive{
+    background: var(--pine-soft);
+  }
+
+  .line-items{
+    margin-top: 22px;
+    position:relative; z-index:1;
+  }
+  .line{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+    font-size: 14.5px;
+    gap: 10px;
+  }
+  .line .left{ display:flex; flex-direction:column; }
+  .line .item-name{ font-weight: 700; }
+  .line .item-sub{ font-size: 12px; color: var(--pine-soft); margin-top:1px; }
+  .line .amt{ font-family:'Fredoka', sans-serif; font-weight:600; white-space:nowrap; }
+  .line .amt .strike{
+    text-decoration: line-through;
+    color: rgba(255,255,255,0.45);
+    font-size: 12.5px;
+    margin-right: 8px;
+    font-weight:400;
+  }
+  .line.discount .amt{ color: var(--berry-soft); }
+
+  .total-row{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 2px solid rgba(255,255,255,0.18);
+    position:relative; z-index:1;
+  }
+  .total-row .label{ font-family:'Fredoka', sans-serif; font-size: 15px; color: var(--gold-soft); }
+  .total-row .value{ font-family:'Fredoka', sans-serif; font-size: 32px; font-weight:700; }
+  .savings-note{
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--berry-soft);
+    position:relative; z-index:1;
+  }
+
+  .quote-includes{
+    margin-top: 20px;
+    font-size: 12px;
+    line-height:1.6;
+    color: rgba(255,255,255,0.55);
+    position:relative; z-index:1;
+    border-top: 1px dashed rgba(255,255,255,0.15);
+    padding-top: 14px;
+  }
+
+  .actions{
+    display:flex; gap:10px; margin-top:22px; flex-wrap:wrap; position:relative; z-index:1;
+  }
+  button.copy-btn{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size: 14px;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    cursor:pointer;
+    background: var(--cream);
+    color: var(--pine-dark);
+    transition: transform .12s;
+  }
+  button.copy-btn:hover{ transform: translateY(-1px); }
+  button.copy-btn.secondary{
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    color: var(--cream);
+  }
+  .copied-msg{
+    font-size: 13px;
+    color: var(--gold-soft);
+    align-self:center;
+    opacity:0;
+    transition: opacity .2s;
+  }
+  .copied-msg.show{ opacity:1; }
+
+  footer.note{
+    margin-top: 34px;
+    text-align:center;
+    font-size: 12.5px;
+    color:#7a8f84;
+    max-width: 640px;
+    margin-left:auto; margin-right:auto;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 560px){
+    .builder{ padding: 20px; }
+    .quote{ padding: 24px 20px; }
+    .total-row .value{ font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow" id="eyebrowText">🎄 Temporada Navideña 2026</span>
+    <h1>Cotizaciones para tu <span>fiesta navideña</span></h1>
+    <p class="sub">Play Kids Shantale — elige el número de invitados y el combo, y arma la cotización lista para enviar a tu cliente.</p>
+    <div class="promo-banner" id="promoBanner">Cargando promoción...</div>
+    <div class="promo-tiers" id="promoTiers"></div>
+  </header>
+
+  <section class="builder">
+    <div class="step-label"><span class="num">1</span> Número de invitados</div>
+    <select id="guestSelect"></select>
+
+    <div class="step-label" style="margin-top:26px;"><span class="num">2</span> Combo de alimentación</div>
+    <div class="combo-grid" id="comboGrid"></div>
+  </section>
+
+  <section class="quote" id="quoteCard">
+    <div class="quote-head">
+      <div>
+        <h2 id="qTitle">Cotización — 15 invitados</h2>
+        <p>Play Kids Shantale · Servicio de local + snack + combo</p>
+      </div>
+      <span class="badge-discount" id="discountBadge">SIN PROMO</span>
+    </div>
+
+    <div class="line-items" id="lineItems"></div>
+
+    <div class="total-row">
+      <span class="label">TOTAL COTIZACIÓN</span>
+      <span class="value" id="totalValue">$0.00</span>
+    </div>
+    <div class="savings-note" id="savingsNote"></div>
+
+    <div class="quote-includes">
+      Incluye: mesas con manteles y sillas, decoración básica, invitación digital, amplificación, estaciones de agua ilimitada, área climatizada. Canguil y granizado ilimitados durante todo el evento. El descuento aplica únicamente al servicio del local por 4 horas; no incluye alimentos ni otros servicios. Reserva con el 50% del valor de la cotización.
+    </div>
+
+    <div class="actions">
+      <button class="copy-btn" id="copyBtn">📋 Copiar cotización para enviar</button>
+      <button class="copy-btn secondary" id="whatsappBtn">📲 Enviar por WhatsApp</button>
+      <span class="copied-msg" id="copiedMsg">¡Copiado! Listo para pegar en WhatsApp</span>
+    </div>
+  </section>
+
+  <footer class="note">
+    Nota: una vez cancelado el 50% del valor de la cotización se realiza la reserva. El canguil y el granizado son ilimitados durante todo el evento. Precios en USD.
+  </footer>
+
+</div>
+
+<script>
+  // ---------- Data (from cotizador base) ----------
+  const guestData = [
+    {guests:5,  local:45,  canguil:25, granizado:25},
+    {guests:10, local:80,  canguil:25, granizado:25},
+    {guests:15, local:110, canguil:25, granizado:25},
+    {guests:20, local:120, canguil:25, granizado:25},
+    {guests:25, local:140, canguil:35, granizado:35},
+    {guests:30, local:150, canguil:35, granizado:35},
+    {guests:35, local:160, canguil:35, granizado:35},
+    {guests:40, local:170, canguil:35, granizado:35},
+    {guests:45, local:180, canguil:40, granizado:40},
+    {guests:50, local:190, canguil:40, granizado:40},
+    {guests:55, local:200, canguil:40, granizado:40},
+    {guests:60, local:210, canguil:40, granizado:40},
+    {guests:65, local:220, canguil:50, granizado:50},
+    {guests:70, local:240, canguil:50, granizado:50},
+    {guests:75, local:250, canguil:50, granizado:50},
+    {guests:80, local:260, canguil:50, granizado:50},
+    {guests:85, local:270, canguil:60, granizado:60},
+    {guests:90, local:290, canguil:60, granizado:60},
+    {guests:95, local:300, canguil:60, granizado:60},
+    {guests:100,local:310, canguil:60, granizado:60},
+  ];
+
+  const combos = [
+    {id:'empanada',    name:'Empanada + Gaseosa',        price:2.00, emoji:'🥟'},
+    {id:'papanuggets', name:'Papa Nuggets + Gaseosa',    price:2.80, emoji:'🍟'},
+    {id:'hotdog',      name:'Hot Dog + Gaseosa',         price:2.80, emoji:'🌭'},
+    {id:'pollo',       name:'Arroz con Pollo + Gaseosa', price:4.50, emoji:'🍗'},
+    {id:'carne',       name:'Arroz con Carne + Gaseosa', price:4.50, emoji:'🥩'},
+  ];
+
+  // ---------- Promo tiers by date range ----------
+  const promoTiers = [
+    { label: '15% OFF', pct: 0.15, start: '2026-08-05', end: '2026-08-14', name: 'Promo Agosto' },
+    { label: '10% OFF', pct: 0.10, start: '2026-09-15', end: '2026-09-30', name: 'Promo Septiembre' },
+    { label: '7% OFF',  pct: 0.07, start: '2026-10-15', end: '2026-10-31', name: 'Promo Octubre' },
+    { label: '5% OFF',  pct: 0.05, start: '2026-11-01', end: '2026-11-15', name: 'Promo Noviembre' },
+  ];
+
+  function parseYMD(s){
+    const [y,m,d] = s.split('-').map(Number);
+    return new Date(y, m-1, d, 0,0,0,0);
+  }
+
+  function getActivePromo(now){
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    for(const tier of promoTiers){
+      const start = parseYMD(tier.start);
+      const end = parseYMD(tier.end);
+      if(today >= start && today <= end) return tier;
+    }
+    return null;
+  }
+
+  const fmt = n => '$' + n.toFixed(2);
+
+  let state = { guests: 15, comboId: 'empanada' };
+  let activePromo = getActivePromo(new Date());
+  const DISCOUNT = activePromo ? activePromo.pct : 0;
+
+  // ---------- Snow ----------
+  (function initSnow(){
+    const container = document.getElementById('snow');
+    const symbols = ['❄', '✦', '❅'];
+    for(let i=0;i<26;i++){
+      const f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      f.style.left = (Math.random()*100) + 'vw';
+      f.style.fontSize = (10 + Math.random()*14) + 'px';
+      f.style.animationDuration = (9 + Math.random()*10) + 's';
+      f.style.animationDelay = (Math.random()*10) + 's';
+      f.style.opacity = 0.3 + Math.random()*0.4;
+      container.appendChild(f);
+    }
+  })();
+
+  // ---------- Promo banner + chips ----------
+  function fmtDateShort(s){
+    const d = parseYMD(s);
+    const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    return d.getDate() + ' ' + meses[d.getMonth()];
+  }
+
+  function renderPromoHeader(){
+    const banner = document.getElementById('promoBanner');
+    const eyebrow = document.getElementById('eyebrowText');
+    if(activePromo){
+      banner.classList.remove('inactive');
+      banner.innerHTML = `🎁 <b>${activePromo.label}</b> en el servicio del local por 4 horas — ${activePromo.name}`;
+      eyebrow.textContent = '🎄 Promoción activa: ' + activePromo.name;
+    } else {
+      banner.classList.add('inactive');
+      banner.innerHTML = `Sin promoción activa hoy — precios regulares`;
+      eyebrow.textContent = '🎄 Temporada Navideña 2026';
+    }
+
+    const tiersEl = document.getElementById('promoTiers');
+    tiersEl.innerHTML = '';
+    promoTiers.forEach(t=>{
+      const chip = document.createElement('span');
+      chip.className = 'promo-tier-chip' + (activePromo && activePromo.name === t.name ? ' current' : '');
+      chip.textContent = `${t.label} · ${fmtDateShort(t.start)} - ${fmtDateShort(t.end)}`;
+      tiersEl.appendChild(chip);
+    });
+  }
+
+  // ---------- Build guest select ----------
+  const guestSelect = document.getElementById('guestSelect');
+  guestData.forEach(g=>{
+    const opt = document.createElement('option');
+    opt.value = g.guests;
+    opt.textContent = g.guests + ' invitados';
+    if(g.guests === state.guests) opt.selected = true;
+    guestSelect.appendChild(opt);
+  });
+  guestSelect.addEventListener('change', e=>{
+    state.guests = parseInt(e.target.value, 10);
+    render();
+  });
+
+  // ---------- Build combo cards ----------
+  const comboGrid = document.getElementById('comboGrid');
+  function renderCombos(){
+    comboGrid.innerHTML = '';
+    combos.forEach(c=>{
+      const card = document.createElement('div');
+      card.className = 'combo-card' + (c.id === state.comboId ? ' active' : '');
+      card.tabIndex = 0;
+      card.setAttribute('role','button');
+      card.innerHTML = `<span class="emoji">${c.emoji}</span><span class="name">${c.name}</span><span class="price">${fmt(c.price)} c/u</span>`;
+      card.addEventListener('click', ()=>{ state.comboId = c.id; render(); });
+      card.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ state.comboId = c.id; render(); }});
+      comboGrid.appendChild(card);
+    });
+  }
+
+  function getGuestRow(n){ return guestData.find(g=>g.guests===n); }
+  function getCombo(id){ return combos.find(c=>c.id===id); }
+
+  function computeQuote(guests, comboId){
+    const row = getGuestRow(guests);
+    const combo = getCombo(comboId);
+    const localOriginal = row.local;
+    const localDiscounted = +(localOriginal * (1 - DISCOUNT)).toFixed(2);
+    const savings = +(localOriginal - localDiscounted).toFixed(2);
+    const comboTotal = +(guests * combo.price).toFixed(2);
+    const canguil = row.canguil;
+    const granizado = row.granizado;
+    const total = +(localDiscounted + comboTotal + canguil + granizado).toFixed(2);
+    return { row, combo, localOriginal, localDiscounted, savings, comboTotal, canguil, granizado, total };
+  }
+
+  // ---------- Render quote card ----------
+  const qTitle = document.getElementById('qTitle');
+  const lineItems = document.getElementById('lineItems');
+  const totalValue = document.getElementById('totalValue');
+  const savingsNote = document.getElementById('savingsNote');
+  const discountBadge = document.getElementById('discountBadge');
+
+  function renderQuote(){
+    const q = computeQuote(state.guests, state.comboId);
+    qTitle.textContent = `Cotización — ${state.guests} invitados`;
+
+    if(activePromo){
+      discountBadge.classList.remove('inactive');
+      discountBadge.textContent = `${activePromo.label} LOCAL`;
+    } else {
+      discountBadge.classList.add('inactive');
+      discountBadge.textContent = 'SIN PROMO';
+    }
+
+    const discountLineSub = activePromo
+      ? `${activePromo.name} -${Math.round(DISCOUNT*100)}% sobre el local`
+      : `Precio regular, sin promoción activa`;
+
+    lineItems.innerHTML = `
+      <div class="line discount">
+        <div class="left">
+          <span class="item-name">🏠 Servicio de local (4 horas)</span>
+          <span class="item-sub">${discountLineSub}</span>
+        </div>
+        <div class="amt">${activePromo ? `<span class="strike">${fmt(q.localOriginal)}</span>` : ''}${fmt(q.localDiscounted)}</div>
+      </div>
+      <div class="line">
+        <div class="left">
+          <span class="item-name">${q.combo.emoji} ${q.combo.name}</span>
+          <span class="item-sub">${state.guests} invitados × ${fmt(q.combo.price)}</span>
+        </div>
+        <div class="amt">${fmt(q.comboTotal)}</div>
+      </div>
+      <div class="line">
+        <div class="left">
+          <span class="item-name">🍿 Canguil ilimitado</span>
+          <span class="item-sub">Durante todo el evento</span>
+        </div>
+        <div class="amt">${fmt(q.canguil)}</div>
+      </div>
+      <div class="line">
+        <div class="left">
+          <span class="item-name">🧊 Granizado ilimitado</span>
+          <span class="item-sub">Durante todo el evento</span>
+        </div>
+        <div class="amt">${fmt(q.granizado)}</div>
+      </div>
+    `;
+
+    totalValue.textContent = fmt(q.total);
+    savingsNote.textContent = activePromo
+      ? `🎄 Tu cliente ahorra ${fmt(q.savings)} en el servicio del local con ${activePromo.name}.`
+      : '';
+    return q;
+  }
+
+  function render(){
+    renderPromoHeader();
+    renderCombos();
+    const q = renderQuote();
+    return q;
+  }
+
+  // ---------- Build quote text (shared by copy + WhatsApp) ----------
+  function buildQuoteText(){
+    const q = computeQuote(state.guests, state.comboId);
+    const promoLine = activePromo
+      ? `🏠 Servicio de local (4 horas): ${fmt(q.localOriginal)} → ${fmt(q.localDiscounted)} (${activePromo.label} · ${activePromo.name}, solo local)`
+      : `🏠 Servicio de local (4 horas): ${fmt(q.localDiscounted)} (precio regular)`;
+    const savingsLine = activePromo ? `🎁 Ahorro con la promo: ${fmt(q.savings)}\n` : '';
+
+    return `🎄 COTIZACIÓN NAVIDEÑA · PLAY KIDS SHANTALE 🎄
+
+👧🧒 Invitados: ${state.guests}
+
+${promoLine}
+${q.combo.emoji} ${q.combo.name}: ${fmt(q.comboTotal)}
+🍿 Canguil ilimitado: ${fmt(q.canguil)}
+🧊 Granizado ilimitado: ${fmt(q.granizado)}
+
+✨ TOTAL: ${fmt(q.total)}
+${savingsLine}
+Incluye mesas con manteles y sillas, decoración básica, invitación digital, amplificación, agua ilimitada y área climatizada. Canguil y granizado ilimitados durante todo el evento.
+Reserva con el 50% del valor de la cotización.`;
+  }
+
+  // ---------- Copy to clipboard ----------
+  document.getElementById('copyBtn').addEventListener('click', ()=>{
+    const text = buildQuoteText();
+    navigator.clipboard.writeText(text).then(()=>{
+      const msg = document.getElementById('copiedMsg');
+      msg.classList.add('show');
+      setTimeout(()=>msg.classList.remove('show'), 2500);
+    });
+  });
+
+  // ---------- Send via WhatsApp ----------
+  const WHATSAPP_NUMBER = '593964248282'; // Ecuador (+593) + 0964248282 sin el 0 inicial
+  document.getElementById('whatsappBtn').addEventListener('click', ()=>{
+    const text = buildQuoteText();
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  });
+
+  render();
+</script>
+
+</body>
+</html>
